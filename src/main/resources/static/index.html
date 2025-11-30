@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Add some specific styles for the stats cards */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            flex: 1;
+            background-color: #e9ecef; /* Light grey background */
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+        }
+        .stat-card h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        .stat-card p {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007bff; /* Blue for emphasis */
+            margin: 0;
+        }
+        /* Styles for the search bar and filters */
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+        .filter-controls > div {
+            flex: 1;
+            min-width: 150px; /* Ensure filters don't get too small */
+        }
+        .filter-controls select,
+        .filter-controls input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: white;
+        }
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .filter-buttons button {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Upcoming Events</h1>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Events</h3>
+                <p id="totalEventsStat">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Events</h3>
+                <p id="activeEventsStat">0</p>
+            </div>
+        </div>
+
+        <!-- Combined Search and Filter Controls for User Page -->
+        <div class="filter-controls">
+            <div>
+                <label for="filterNameInputUser" class="hidden">Search Name:</label>
+                <input type="text" id="filterNameInputUser" placeholder="Search by name...">
+            </div>
+            <div>
+                <label for="filterCategorySelectUser" class="hidden">Category:</label>
+                <select id="filterCategorySelectUser">
+                    <option value="">All Categories</option>
+                    <option value="Fort">Fort</option>
+                    <option value="Waterfall">Waterfall</option>
+                    <option value="Peak">Peak</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Camping">Camping</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div>
+                <label for="filterDifficultySelectUser" class="hidden">Difficulty:</label>
+                <select id="filterDifficultySelectUser">
+                    <option value="">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Difficult">Difficult</option>
+                    <option value="Challenging">Challenging</option>
+                </select>
+            </div>
+            <div class="filter-buttons">
+                <button id="applyFiltersButtonUser">Apply Filters</button>
+                <button id="clearFiltersButtonUser">Clear Filters</button>
+            </div>
+        </div>
+        <!-- End Combined Search and Filter Controls -->
+
+        <div id="eventsList">
+            <p>Loading events...</p>
+        </div>
+    </div>
+    <script src="/js/index-script.js"></script>
+</body>
+</html>

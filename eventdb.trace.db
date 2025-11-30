@@ -1,0 +1,3 @@
+2025-11-30 15:29:12.734492+05:30 jdbc[5]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRIPTION CHARACTER VARYING(1000)": "U&'Rajgad (literal meaning ruling fort) is a Hill region fort situated in the Pu... (1015)"; SQL statement:
+insert into events (active,category,date,description,difficulty,duration,image_url,location,name,price,id) values (?,?,?,?,?,?,?,?,?,?,default) [22001-224]
